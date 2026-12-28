@@ -434,3 +434,15 @@ legend {
 .service-row .pw {
     max-width: 220px;
 }
+.service-row .form-select {
+    display: block;
+    margin: 0;
+    padding: 9px 36px 9px 12px;
+    height: 44px;
+    border-color: var(--lilac);
+    border-radius: 10px;
+}
+.service-row input[type="date"],
+.service-row input:not([type]) {
+    height: 44px;
+}

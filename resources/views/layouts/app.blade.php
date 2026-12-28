@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'SlotNest Salon')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600&display=swap">
@@ -13,7 +14,10 @@
 
 <body>
     <header class="container nav-bar">
-        <a class="brand" href="{{ route('home') }}">SlotNest Salon</a>
+        <a class="brand d-inline-flex align-items-center gap-2" href="{{ route('home') }}">
+            <img src="{{ asset('favicon.svg') }}?v=2" alt="" width="34" height="34">
+            SlotNest Salon
+        </a>
         <nav>
             <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Home</a>
             <a href="{{ route('services') }}" @class(['active' => request()->routeIs('services')])>Services</a>
