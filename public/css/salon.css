@@ -1,0 +1,436 @@
+:root {
+    --plum: #3b1f4e;
+    --ink: #1e1726;
+    --mist: #f5f3f8;
+    --lilac: #e6dcef;
+    --brass: #c59a3d;
+}
+body {
+    background: var(--mist);
+    color: var(--ink);
+    font-family: Figtree, system-ui, sans-serif;
+    font-size: 1.0625rem;
+}
+h1,
+h2,
+h3,
+.brand {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700;
+    color: var(--plum);
+}
+a {
+    color: var(--plum);
+}
+a:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: 3px;
+}
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+}
+.brand {
+    font-size: 1.35rem;
+    text-decoration: none;
+    margin: 0;
+}
+nav a {
+    margin-left: 28px;
+    text-decoration: none;
+    font-weight: 600;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+nav a:first-child {
+    margin-left: 0;
+}
+nav a.active,
+nav a:hover {
+    border-color: var(--brass);
+}
+.hero {
+    padding-top: 56px;
+    padding-bottom: 88px;
+}
+.hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+}
+.lead {
+    max-width: 34ch;
+    margin: 20px 0 32px;
+}
+.btn-salon {
+    display: inline-block;
+    background: var(--plum);
+    color: #fff;
+    padding: 15px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.btn-salon:hover {
+    background: var(--ink);
+    color: #fff;
+}
+.mirror {
+    background: #fff;
+    border: 2px solid var(--brass);
+    border-radius: 220px 220px 18px 18px;
+    padding: 72px 34px 30px;
+    box-shadow: 0 0 0 10px var(--lilac);
+    text-align: center;
+}
+.rates {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    text-align: left;
+}
+.rates li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 0;
+}
+.rates i {
+    flex: 1;
+    border-bottom: 2px dotted var(--brass);
+}
+.rates small {
+    display: block;
+    opacity: 0.65;
+}
+.rates b {
+    font-size: 1.2rem;
+    color: var(--plum);
+}
+.steps {
+    background: var(--plum);
+    color: #fff;
+    padding: 72px 0 48px;
+}
+.steps h2 {
+    color: #fff;
+    margin-bottom: 36px;
+}
+.steps h3 {
+    color: var(--lilac);
+    font-size: 1.25rem;
+}
+.steps ol {
+    padding-left: 0;
+    list-style-position: inside;
+}
+.page {
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+.narrow {
+    max-width: 720px;
+}
+footer {
+    padding: 44px 0 28px;
+    border-top: 1px solid var(--lilac);
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+}
+nav a {
+    margin-left: 0;
+}
+nav form {
+    margin: 0;
+}
+.hello {
+    opacity: 0.7;
+}
+.link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-weight: 600;
+    color: var(--plum);
+}
+.card-form {
+    max-width: 440px;
+    margin: 0 auto;
+    background: #fff;
+    border-top: 6px solid var(--brass);
+    border-radius: 18px;
+    padding: 36px;
+    box-shadow: 0 18px 40px rgba(59, 31, 78, 0.1);
+}
+.card-form h1 {
+    font-size: 2rem;
+    margin-bottom: 24px;
+}
+.card-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.card-form input:not([type="checkbox"]):not([type="radio"]) {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--lilac);
+    border-radius: 10px;
+    font-weight: 400;
+}
+.card-form input:focus {
+    outline: 3px solid var(--brass);
+}
+.card-form .check {
+    font-weight: 400;
+}
+.card-form button {
+    width: 100%;
+    border: 0;
+    margin-bottom: 18px;
+}
+.error {
+    color: #a3203a;
+}
+.status {
+    color: #1d6b45;
+    font-weight: 600;
+}
+.book-link {
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--plum);
+    border-radius: 30px;
+    padding: 3px 14px;
+}
+.book-link:hover {
+    background: var(--plum);
+    color: #fff;
+}
+fieldset {
+    margin: 0 0 24px;
+}
+legend {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+.slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 8px;
+}
+.card-form .slots label {
+    margin: 0;
+    position: relative;
+}
+.slots input {
+    position: absolute;
+    opacity: 0;
+}
+.slots span {
+    display: block;
+    text-align: center;
+    padding: 9px 0;
+    border: 1px solid var(--lilac);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.slots input:checked + span {
+    background: var(--plum);
+    color: #fff;
+}
+.slots input:focus-visible + span {
+    outline: 3px solid var(--brass);
+}
+.card-form button:disabled {
+    opacity: 0.45;
+}
+.booking {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border-left: 5px solid var(--brass);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-top: 16px;
+}
+.booking h2 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+}
+.booking p {
+    margin-bottom: 8px;
+}
+.booking [class^="badge-"] {
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 3px 12px;
+}
+.badge-upcoming {
+    background: #dff2e7;
+    color: #1d6b45;
+}
+.badge-cancelled {
+    background: #f8e1e5;
+    color: #a3203a;
+}
+.badge-past {
+    background: var(--lilac);
+    color: var(--plum);
+}
+.btn-cancel {
+    background: none;
+    border: 1px solid #a3203a;
+    color: #a3203a;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-weight: 600;
+}
+.btn-cancel:hover {
+    background: #a3203a;
+    color: #fff;
+}
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 24px 0 36px;
+}
+.stats p {
+    flex: 1 1 180px;
+    background: var(--plum);
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 0;
+}
+.stats b {
+    display: block;
+    font-size: 2.4rem;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.service-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-top: 14px;
+}
+.service-row label {
+    font-weight: 600;
+}
+.service-row input:not([type="checkbox"]) {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    padding: 9px 12px;
+    border: 1px solid var(--lilac);
+    border-radius: 10px;
+}
+.service-row .btn-salon {
+    border: 0;
+    padding: 10px 22px;
+}
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: var(--lilac);
+    border-radius: 30px;
+    padding: 4px;
+    margin-bottom: 22px;
+}
+.card-form .tabs label {
+    margin: 0;
+    position: relative;
+}
+.tabs input {
+    position: absolute;
+    opacity: 0;
+}
+.tabs span {
+    display: block;
+    text-align: center;
+    padding: 8px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+.tabs input:checked + span {
+    background: var(--plum);
+    color: #fff;
+}
+.tabs input:focus-visible + span {
+    outline: 3px solid var(--brass);
+}
+.badge-booked,
+.badge-completed,
+.badge-no_show,
+.booking > [class^="badge-"] {
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 3px 12px;
+}
+.badge-booked,
+.badge-completed {
+    background: #dff2e7;
+    color: #1d6b45;
+}
+.badge-no_show,
+.badge-missed {
+    background: #f8e1e5;
+    color: #a3203a;
+}
+.btn-done {
+    background: #1d6b45;
+    border: 1px solid #1d6b45;
+    color: #fff;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-weight: 600;
+}
+.pw {
+    display: block;
+    position: relative;
+}
+.pw input {
+    padding-right: 46px !important;
+}
+.pw .eye,
+.card-form .pw .eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-35%);
+    width: auto;
+    margin: 0;
+    padding: 6px;
+    background: none;
+    border: 0;
+    color: var(--plum);
+    opacity: 0.55;
+}
+.pw .eye.on {
+    opacity: 1;
+}
+.service-row .pw {
+    max-width: 220px;
+}

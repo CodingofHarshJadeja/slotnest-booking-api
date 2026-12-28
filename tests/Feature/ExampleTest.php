@@ -2,18 +2,21 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\Service;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
-    {
-        $response = $this->get('/');
+    use RefreshDatabase;
 
-        $response->assertStatus(200);
+    public function test_site_shows_only_active_services(): void
+    {
+        Service::create(['name' => 'Facial', 'duration_minutes' => 60, 'price' => 800]);
+        Service::create(['name' => 'Old Service', 'duration_minutes' => 30, 'price' => 100, 'is_active' => false]);
+
+        foreach (['/', '/services'] as $url) {
+            $this->get($url)->assertOk()->assertSee('Facial')->assertDontSee('Old Service');
+        }
     }
 }
