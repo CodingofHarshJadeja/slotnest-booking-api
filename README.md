@@ -1,28 +1,72 @@
-# SlotNest – Salon / Turf Booking REST API
+# SlotNest Salon
 
-A REST API built with Laravel to book time slots for salon services or a turf.
+A salon booking website and REST API built with Laravel. Customers pick a service and a free time slot, and staff manage everything from an admin panel.
 
 ## Features
-- Register, login and logout with Laravel Sanctum tokens
-- Admin and customer roles
-- Free slot list for any date
-- Double booking prevented with a database transaction and row lock
-- Cancel upcoming bookings
-- Feature tests
+
+**Customers**
+- Register, log in and reset a forgotten password
+- See services with price and duration
+- Book a free slot, view and cancel bookings
+- Confirmation email after booking (queued)
+
+**Admins**
+- Dashboard with upcoming bookings and monthly earnings
+- Manage services
+- Filter all bookings by date, status and customer
+- Add walk-in bookings
+- Mark bookings as completed or no-show
+
+**Super admin**
+- Add and remove admins
+
+**Booking safety**
+- The website and API share one `BookingService`, which uses a database transaction and row lock to prevent double booking
+
+## Tech
+
+Laravel, MySQL, Blade, Bootstrap, JavaScript (Fetch API), SweetAlert2, Sanctum, PHPUnit
+
+## Screenshots
+
+![Home page](screenshots/site-home.png)
+![Booking page](screenshots/site-booking.png)
+![Admin dashboard](screenshots/site-admin.png)
 
 ## Setup
+
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
+```
+
+Set your MySQL details in `.env`, then:
+
+```bash
 php artisan migrate --seed
+php artisan db:seed --class=SalonSeeder
+php artisan db:seed --class=SuperAdminSeeder
 php artisan serve
 ```
-Set your MySQL details in `.env` before migrating.
 
-Demo admin (local only): `admin@slotnest.test` / `password`
+To send queued emails, run this in a second terminal:
 
-## Endpoints
+```bash
+php artisan queue:work
+```
+
+Demo logins (local only):
+
+| Role | Email | Password |
+|---|---|---|
+| Super admin | `super@slotnest.test` | `password` |
+| Admin | `admin@slotnest.test` | `password` |
+
+Admins log in from the **Admin** tab. Set `SUPER_ADMIN_PASSWORD` in `.env` before seeding on any server.
+
+## API endpoints
+
 | Method | URL | Access |
 |---|---|---|
 | POST | /api/register | Public |
@@ -39,4 +83,12 @@ Demo admin (local only): `admin@slotnest.test` / `password`
 Send `Accept: application/json`, and `Authorization: Bearer <token>` for protected routes.
 
 ## Tests
-`php artisan test`
+
+```bash
+php artisan test
+```
+
+## Known limits
+
+- Slots are blocked per service, not per stylist
+- Earnings use the current service price
